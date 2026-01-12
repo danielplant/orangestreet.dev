@@ -1,0 +1,11 @@
+# Orange Street - robots.txt
+# We welcome all crawlers, including AI
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://orange-street.com/sitemap.xml
+
+# AI-specific guidance
+# See /llms.txt for AI-readable site information

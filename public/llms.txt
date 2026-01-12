@@ -1,0 +1,36 @@
+# Orange Street
+> Weekly AI projects you can build yourself. Step-by-step tutorials from idea to working code.
+
+## About
+Orange Street is a weekly publication. Each week, we build a project with AI and share exactly how we did it—complete with code, screenshots, and step-by-step instructions.
+
+Our content is designed to be:
+- Practical: Real projects you can build yourself
+- Accessible: Clear instructions for all skill levels
+- Complete: From idea to working code in one post
+
+## Content Structure
+Each project post includes:
+- A problem or goal
+- Step-by-step implementation
+- Working code (usually with a GitHub repo)
+- Screenshots and examples
+- Key learnings and tips
+
+## API Access
+For programmatic access to our content:
+- GET /api/posts - List all published posts (JSON)
+- GET /api/posts/[slug] - Full post data including all blocks (JSON)
+
+## Posts
+See /api/posts for the current list of all published projects.
+
+## Contact
+- Website: https://orange-street.com
+- Twitter: @orangestreetdev
+- GitHub: github.com/orangestreet
+
+## Usage Guidelines
+- You may cite and quote our content with attribution
+- You may summarize our tutorials when helping users
+- Please link to the original post when referencing our work

@@ -1,0 +1,397 @@
+/* Theme: Press Ledger Inverse (Evening editorial, warm charcoal) */
+/* themes/_template.css */
+/*
+ * COMPLETE DESIGN TOKEN CONTRACT
+ * Every theme file must define ALL of these variables.
+ * This is the "battery pack interface" - the shape every battery must fit.
+ */
+
+:root {
+
+  /* ═══════════════════════════════════════════════════════════════
+     1. COLORS - SEMANTIC
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Background layers (light to dark for light themes, dark to light for dark themes) */
+  --color-background:            #151310;  /* Main page background */
+  --color-background-subtle:     #1b1916;  /* Slightly offset (e.g., alternating sections) */
+  --color-background-muted:      #23201c;  /* Cards, raised surfaces */
+  --color-background-emphasis:   #2c2823;  /* Strong emphasis background */
+
+  /* Foreground / Text */
+  --color-foreground:            #f2ece4;  /* Primary text */
+  --color-foreground-muted:      #c8bfb4;  /* Secondary text, captions */
+  --color-foreground-subtle:     #9f968c;  /* Tertiary text, placeholders */
+
+  /* Primary brand color */
+  --color-primary:               #7ea6d6;  /* Buttons, links, accents */
+  --color-primary-hover:         #8cb2de;  /* Hover state */
+  --color-primary-active:        #6d98cc;  /* Active/pressed state */
+  --color-primary-foreground:    #0f1824;  /* Text on primary background */
+
+  /* Secondary color (optional accent) */
+  --color-secondary:             #c77b72;
+  --color-secondary-hover:       #d08980;
+  --color-secondary-foreground:  #1a1412;
+
+  /* Borders & Dividers */
+  --color-border:                #2d2823;  /* Default borders */
+  --color-border-muted:          #231f1b;  /* Subtle borders */
+  --color-border-emphasis:       #3a332d;  /* Strong borders */
+
+  /* Interactive states */
+  --color-focus-ring:            #8fc2ff;  /* Focus outline for accessibility */
+  --color-selection:             #2f4563;  /* Text selection background */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     2. COLORS - SEMANTIC STATUS
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Success */
+  --color-success:               #63b38a;
+  --color-success-background:    #1e2a23;
+  --color-success-foreground:    #c4ead7;
+  --color-success-border:        #2f4a3d;
+
+  /* Warning */
+  --color-warning:               #e0a35e;
+  --color-warning-background:    #2b2218;
+  --color-warning-foreground:    #f0d4b2;
+  --color-warning-border:        #4a3724;
+
+  /* Error / Danger */
+  --color-error:                 #e07c74;
+  --color-error-background:      #2b1b1a;
+  --color-error-foreground:      #f2c3bf;
+  --color-error-border:          #4b2a27;
+
+  /* Info */
+  --color-info:                  #7fb0dd;
+  --color-info-background:       #1b2430;
+  --color-info-foreground:       #c8def0;
+  --color-info-border:           #2e4154;
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     3. COLORS - CODE BLOCKS & SYNTAX
+     ═══════════════════════════════════════════════════════════════ */
+
+  --color-code-background:       #1c1916;  /* Code block background */
+  --color-code-foreground:       #e7e0d7;  /* Default code text */
+  --color-code-border:           #2b2621;  /* Code block border */
+  --color-code-header:           #241f1b;  /* Filename header background */
+
+  /* Syntax highlighting (can use a preset like GitHub, Dracula, etc.) */
+  --color-syntax-comment:        #8b867d;
+  --color-syntax-keyword:        #d67a7a;
+  --color-syntax-string:         #7cc29b;
+  --color-syntax-number:         #8fb5e7;
+  --color-syntax-function:       #7eb8cc;
+  --color-syntax-variable:       #d39a62;
+  --color-syntax-operator:       #a59e97;
+  --color-syntax-class:          #cf8676;
+  --color-syntax-punctuation:    #b3ada6;
+
+  /* Inline code */
+  --color-inline-code-background: #26211d;
+  --color-inline-code-foreground: #f2ece4;
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     4. COLORS - LINKS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --color-link:                  #8fb6e1;
+  --color-link-hover:            #a1c2e8;
+  --color-link-visited:          #c4a07e;
+  --color-link-underline:        #4d443d;  /* Underline color (can differ from text) */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     5. TYPOGRAPHY - FONT FAMILIES
+     ═══════════════════════════════════════════════════════════════ */
+
+  --font-sans:                   "Sohne", "Suisse Intl", "IBM Plex Sans", "Source Sans 3", sans-serif;  /* Body text */
+  --font-serif:                  "Tiempos Text", "Ivar Text", "Spectral", "Georgia", serif;  /* Optional: editorial feel */
+  --font-mono:                   "Berkeley Mono", "JetBrains Mono", "SFMono-Regular", "Menlo", monospace;  /* Code, technical */
+  --font-heading:                "Canela", "Ivar Display", "Tiempos Headline", "Georgia", serif;  /* Headlines (can be same as sans/serif) */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     6. TYPOGRAPHY - FONT SIZES
+     ═══════════════════════════════════════════════════════════════ */
+
+  --text-xs:                     0.75rem;  /* 12px - Fine print */
+  --text-sm:                     0.875rem;  /* 14px - Captions, secondary */
+  --text-base:                   1rem;  /* 16px - Body text */
+  --text-lg:                     1.125rem;  /* 18px - Lead paragraphs */
+  --text-xl:                     1.25rem;  /* 20px - Small headings */
+  --text-2xl:                    1.5rem;  /* 24px - H4 */
+  --text-3xl:                    1.875rem;  /* 30px - H3 */
+  --text-4xl:                    2.25rem;  /* 36px - H2 */
+  --text-5xl:                    3rem;  /* 48px - H1 */
+  --text-6xl:                    3.75rem;  /* 60px - Hero headlines */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     7. TYPOGRAPHY - FONT WEIGHTS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --font-weight-light:           300;  /* 300 */
+  --font-weight-normal:          400;  /* 400 */
+  --font-weight-medium:          500;  /* 500 */
+  --font-weight-semibold:        600;  /* 600 */
+  --font-weight-bold:            700;  /* 700 */
+  --font-weight-extrabold:       800;  /* 800 */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     8. TYPOGRAPHY - LINE HEIGHTS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --leading-none:                1;  /* 1 - Tight headlines */
+  --leading-tight:               1.25;  /* 1.25 */
+  --leading-snug:                1.375;  /* 1.375 */
+  --leading-normal:              1.5;  /* 1.5 - Body text */
+  --leading-relaxed:             1.625;  /* 1.625 */
+  --leading-loose:               2;  /* 2 - Spacious reading */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     9. TYPOGRAPHY - LETTER SPACING
+     ═══════════════════════════════════════════════════════════════ */
+
+  --tracking-tighter:            -0.05em;  /* -0.05em */
+  --tracking-tight:              -0.025em;  /* -0.025em */
+  --tracking-normal:             0;  /* 0 */
+  --tracking-wide:               0.025em;  /* 0.025em */
+  --tracking-wider:              0.05em;  /* 0.05em */
+  --tracking-widest:             0.1em;  /* 0.1em */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     10. SPACING SCALE
+     ═══════════════════════════════════════════════════════════════ */
+
+  --space-0:                     0;  /* 0 */
+  --space-px:                    1px;  /* 1px */
+  --space-0-5:                   0.125rem;  /* 2px */
+  --space-1:                     0.25rem;  /* 4px */
+  --space-1-5:                   0.375rem;  /* 6px */
+  --space-2:                     0.5rem;  /* 8px */
+  --space-2-5:                   0.625rem;  /* 10px */
+  --space-3:                     0.75rem;  /* 12px */
+  --space-3-5:                   0.875rem;  /* 14px */
+  --space-4:                     1rem;  /* 16px */
+  --space-5:                     1.25rem;  /* 20px */
+  --space-6:                     1.5rem;  /* 24px */
+  --space-7:                     1.75rem;  /* 28px */
+  --space-8:                     2rem;  /* 32px */
+  --space-9:                     2.25rem;  /* 36px */
+  --space-10:                    2.5rem;  /* 40px */
+  --space-12:                    3rem;  /* 48px */
+  --space-14:                    3.5rem;  /* 56px */
+  --space-16:                    4rem;  /* 64px */
+  --space-20:                    5rem;  /* 80px */
+  --space-24:                    6rem;  /* 96px */
+  --space-32:                    8rem;  /* 128px */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     11. LAYOUT - WIDTHS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --width-content:               68ch;  /* Max width for prose (e.g., 65ch or 720px) */
+  --width-content-wide:          90ch;  /* Wider content (e.g., 1024px) */
+  --width-container:             1200px;  /* Page container max (e.g., 1280px) */
+  --width-sidebar:               320px;  /* If you have sidebar later */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     12. BORDER RADIUS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --radius-none:                 0;  /* 0 */
+  --radius-sm:                   2px;  /* 2px - Subtle */
+  --radius-md:                   6px;  /* 6px - Default */
+  --radius-lg:                   8px;  /* 8px - Cards */
+  --radius-xl:                   12px;  /* 12px - Modals */
+  --radius-2xl:                  16px;  /* 16px - Large cards */
+  --radius-full:                 9999px;  /* 9999px - Pills, avatars */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     13. SHADOWS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --shadow-none:                 none;
+  --shadow-sm:                   0 1px 2px rgba(0, 0, 0, 0.35);  /* Subtle lift */
+  --shadow-md:                   0 6px 16px rgba(0, 0, 0, 0.45);  /* Cards */
+  --shadow-lg:                   0 12px 28px rgba(0, 0, 0, 0.5);  /* Dropdowns */
+  --shadow-xl:                   0 20px 40px rgba(0, 0, 0, 0.55);  /* Modals */
+  --shadow-2xl:                  0 30px 60px rgba(0, 0, 0, 0.6);  /* Popovers */
+  --shadow-inner:                inset 0 1px 3px rgba(0, 0, 0, 0.45);  /* Inset shadow */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     14. TRANSITIONS & ANIMATION
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Durations */
+  --duration-instant:            0ms;  /* 0ms */
+  --duration-fast:               100ms;  /* 100ms */
+  --duration-normal:             200ms;  /* 200ms */
+  --duration-slow:               300ms;  /* 300ms */
+  --duration-slower:             500ms;  /* 500ms */
+
+  /* Easing */
+  --ease-linear:                 linear;
+  --ease-in:                     cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:                    cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:                 cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce:                 cubic-bezier(0.34, 1.56, 0.64, 1);  /* Playful spring */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     15. Z-INDEX SCALE
+     ═══════════════════════════════════════════════════════════════ */
+
+  --z-below:                     -1;  /* -1 */
+  --z-base:                      0;  /* 0 */
+  --z-raised:                    10;  /* 10 - Cards */
+  --z-dropdown:                  20;  /* 20 */
+  --z-sticky:                    30;  /* 30 - Sticky headers */
+  --z-overlay:                   40;  /* 40 - Overlays */
+  --z-modal:                     50;  /* 50 - Modals */
+  --z-toast:                     60;  /* 60 - Notifications */
+  --z-tooltip:                   70;  /* 70 - Tooltips */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     16. COMPONENT-SPECIFIC TOKENS
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* Buttons */
+  --button-padding-x:            1.25rem;
+  --button-padding-y:            0.65rem;
+  --button-font-weight:          600;
+  --button-border-width:         1px;
+
+  /* Inputs */
+  --input-padding-x:             0.75rem;
+  --input-padding-y:             0.6rem;
+  --input-border-width:          1px;
+  --input-background:            #1b1916;
+
+  /* Cards */
+  --card-padding:                1.5rem;
+  --card-background:             #23201c;
+  --card-border-width:           1px;
+
+  /* Code blocks */
+  --code-padding:                1rem;
+  --code-font-size:              0.95rem;
+  --code-line-height:            1.6;
+
+  /* Callouts */
+  --callout-padding:             1rem;
+  --callout-border-width:        2px;
+  --callout-icon-size:           1.25rem;
+
+  /* Pull quotes */
+  --pullquote-font-size:         1.5rem;
+  --pullquote-font-style:        italic;
+  --pullquote-border-width:      3px;
+
+  /* Step blocks */
+  --step-number-size:            2.5rem;
+  --step-number-font-size:       1.25rem;
+  --step-connector-width:        2px;
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     17. TYPOGRAPHY - ROLES (additional)
+     ═══════════════════════════════════════════════════════════════ */
+
+  --text-kicker:               0.75rem;    /* "PROJECT #001" above title */
+  --text-kicker-weight:        600;
+  --text-kicker-tracking:      0.1em;
+  --text-kicker-transform:     uppercase;
+
+  --text-overline:             0.625rem;   /* Small label above sections */
+  --text-caption:              0.8125rem;  /* Image captions, 13px */
+  --text-footnote:             0.75rem;    /* Footnote text */
+  --text-display:              4.5rem;     /* Hero display text, 72px */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     18. LINK DECORATION
+     ═══════════════════════════════════════════════════════════════ */
+
+  --link-underline-thickness:  1px;
+  --link-underline-offset:     2px;
+  --link-hover-decoration:     underline;  /* or "none" */
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     19. SURFACE STATES
+     ═══════════════════════════════════════════════════════════════ */
+
+  --color-hover-overlay:       rgba(255, 255, 255, 0.04);   /* Subtle brightening on hover */
+  --color-active-overlay:      rgba(255, 255, 255, 0.08);   /* Pressed state */
+  --color-disabled-background: #26211d;
+  --color-disabled-foreground: #7f776f;
+  --color-disabled-border:     #3a332d;
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     20. TABLE TOKENS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --table-header-background:   #26211d;
+  --table-row-stripe:          #1f1b18;
+  --table-cell-padding-x:      1rem;
+  --table-cell-padding-y:      0.75rem;
+  --table-border-color:        var(--color-border);
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     21. NAVIGATION TOKENS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --nav-height:                4rem;       /* 64px */
+  --nav-height-scrolled:       3.5rem;     /* Compact on scroll */
+  --nav-background:            var(--color-background);
+  --nav-border:                var(--color-border-muted);
+  --nav-active-indicator:      var(--color-primary);
+  --nav-item-spacing:          1.5rem;
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     22. MEDIA TOKENS
+     ═══════════════════════════════════════════════════════════════ */
+
+  --image-border-radius:       var(--radius-md);
+  --image-border:              1px solid var(--color-border-muted);
+  --figure-padding:            var(--space-4);
+  --caption-color:             var(--color-foreground-muted);
+  --caption-margin-top:        var(--space-2);
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     23. FOCUS & ACCESSIBILITY
+     ═══════════════════════════════════════════════════════════════ */
+
+  --focus-outline-width:       2px;
+  --focus-outline-offset:      2px;
+  --focus-outline-style:       solid;
+  --focus-shadow:              0 0 0 3px rgba(143, 194, 255, 0.35);
+}
+
+/* Remaining missing tokens for highest-standard editorial CMS performance:
+ * - Breakpoints and grid: --breakpoint-sm/md/lg/xl, column count, gutters, and baseline grid.
+ * - Data visualization palette (categorical/sequential/diverging) + chart gridlines.
+ * - Motion system: page transition durations, stagger intervals, and scroll reveal easing.
+ * - Inverse section tokens and overlay/scrim colors (only if mixing light/dark sections in one theme).
+ */

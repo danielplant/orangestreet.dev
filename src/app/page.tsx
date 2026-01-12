@@ -1,65 +1,109 @@
-import Image from "next/image";
+import { getAllPostSummaries } from '@/lib/posts';
+import { PostCard } from '@/components/PostCard';
+import { EmailSignup } from '@/components/EmailSignup';
+import { Sparkles } from 'lucide-react';
 
-export default function Home() {
+export default function HomePage() {
+  const posts = getAllPostSummaries();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div>
+      {/* Hero Section */}
+      <section className="py-16 sm:py-24 border-b border-[var(--color-border)]">
+        <div className="max-w-[var(--width-container)] mx-auto px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <span className="text-sm font-medium text-primary">
+                New projects weekly
+              </span>
+            </div>
+            
+            <h1 className="font-heading text-4xl sm:text-5xl font-bold tracking-tight">
+              Build with AI.
+              <br />
+              <span className="text-foreground-muted">Learn by doing.</span>
+            </h1>
+            
+            <p className="mt-6 text-lg text-foreground-muted leading-relaxed">
+              Weekly projects you can build yourself. Step-by-step tutorials from 
+              idea to working code. No fluff—just practical AI-powered building.
+            </p>
+
+            <div id="subscribe" className="mt-8 max-w-md mx-auto">
+              <EmailSignup variant="hero" />
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </section>
+
+      {/* Projects Section */}
+      <section className="py-16">
+        <div className="max-w-[var(--width-container)] mx-auto px-6">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="font-heading text-2xl font-semibold">
+              Latest Projects
+            </h2>
+            {posts.length > 6 && (
+              <a 
+                href="/posts" 
+                className="text-sm text-primary hover:underline"
+              >
+                View all →
+              </a>
+            )}
+          </div>
+
+          {posts.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2">
+              {posts.slice(0, 6).map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-12 rounded-lg border border-dashed border-[var(--color-border)]">
+              <p className="text-foreground-muted">
+                First project coming soon...
+              </p>
+              <p className="text-sm text-foreground-subtle mt-2">
+                Subscribe above to get notified when we launch!
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="py-16 bg-[var(--color-background-subtle)]">
+        <div className="max-w-[var(--width-content)] mx-auto px-6">
+          <h2 className="font-heading text-2xl font-semibold mb-6 text-center">
+            What is this?
+          </h2>
+          <div className="prose prose-lg text-foreground-muted">
+            <p className="text-center">
+              Every week, a new project. Every project, a complete 
+              walkthrough from start to finish. Real code, real results, 
+              built with AI.
+            </p>
+            <p className="text-center mt-4">
+              Think of it like Art Attack for the AI era. Follow along, build 
+              something cool, and learn by doing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-16">
+        <div className="max-w-[var(--width-content)] mx-auto px-6">
+          <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-background-muted)] p-8">
+            <EmailSignup 
+              headline="Don't miss the next project"
+              description="Get notified when we publish. No spam, ever."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
